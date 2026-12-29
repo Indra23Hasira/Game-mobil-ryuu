@@ -1,6 +1,7 @@
 // Karakter utama: mesh tunggal dengan 13 tulang, warna dan kekasaran per titik.
 import { loadData } from './data.js';
 import * as T from 'three';
+import { lite, SHADE } from './lite.js';
 export async function loadBoy(base = 'boy/') {
   const [m, buf] = await Promise.all([fetch(base + 'boy.json').then(r => r.json()), loadData(base + 'boy-data.json')]);
   const n = m.v, g = new T.BufferGeometry(); let o = 0;
@@ -22,7 +23,7 @@ export async function loadBoy(base = 'boy/') {
   };
   const bones = [], B = {};
   m.bones.forEach(([name, p, par]) => { const b = new T.Bone(); b.name = name; const q = par < 0 ? [0, 0, 0] : m.bones[par][1]; b.position.set(p[0] - q[0], p[1] - q[1], p[2] - q[2]); if (par >= 0) bones[par].add(b); bones.push(b); B[name] = b; });
-  const mesh = new T.SkinnedMesh(g, mat); mesh.add(bones[0]); mesh.updateMatrixWorld(true); mesh.bind(new T.Skeleton(bones)); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
+  const mesh = new T.SkinnedMesh(g, mat); mesh.add(bones[0]); mesh.updateMatrixWorld(true); mesh.bind(new T.Skeleton(bones)); mesh.receiveShadow = true; SHADE.cast(mesh); mesh.frustumCulled = false; const LG = lite(g, .016, true), sm = new T.SkinnedMesh(lite(g, .035), SHADE.mat); mesh.add(sm); sm.updateMatrixWorld(true); sm.bind(mesh.skeleton, mesh.bindMatrix); sm.frustumCulled = false; SHADE.add(sm, mesh);
   const root = new T.Group(); root.add(mesh); root.scale.setScalar(1.12);
   const hipY = B.hips.position.y; let ph = 0, amt = 0, run = 0, sit = 0, time = 0;
   const act = { reach: 0 };
@@ -43,5 +44,5 @@ export async function loadBoy(base = 'boy/') {
     }
   }
   animate(0, 0);
-  return { root, mesh, B, animate, act, update() { mesh.skeleton.update(); } };
+  return { root, mesh, full: g, B, animate, act, detail(full) { const w = full ? g : this.lod || LG; if (mesh.geometry !== w) mesh.geometry = w; }, update() { mesh.skeleton.update(); } };
 }

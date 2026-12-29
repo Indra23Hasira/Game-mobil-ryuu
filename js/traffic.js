@@ -3,6 +3,7 @@ import { loadData } from './data.js';
 import * as T from 'three';
 import { P, D, signal, walkPhase } from './city.js';
 import { vehMaterial } from './vehmat.js';
+import { lite, SHADE } from './lite.js';
 const left = d => [D[d][1], -D[d][0]], LANE = [5.4, 1.9], STOP = 12.9;
 const PAINT = ['#d9dcde', '#f4f4f2', '#1b1d20', '#8f979d', '#a3161a', '#17386f', '#3b6e8f', '#c9b48a', '#5a5f3d', '#b8451b'];
 const KIND = [['hatch', 9, 12, PAINT], ['sedan', 8, 12, PAINT], ['coupe', 5, 13, PAINT], ['sport', 4, 13, PAINT], ['angkot', 6, 10, ['#1f7ac4', '#2f9e55', '#e07b1a', '#c92a2a']], ['bus', 3, 8.5, ['#c8321f', '#1c6fb5', '#1f8a5b']], ['truck', 4, 8.5, ['#2a62a8', '#d9a520', '#b03028', '#3a7d4b']], ['motor', 15, 12.5, ['#b81c1c', '#141414', '#1d4fa0', '#e9e9e6', '#d97a16']]];
@@ -11,7 +12,7 @@ const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x
 const mix = (A, B, k) => { const p = new T.Vector3(), q = new T.Quaternion(), s = new T.Vector3(), p2 = new T.Vector3(), q2 = new T.Quaternion(); A.decompose(p, q, s); B.decompose(p2, q2, s); A.compose(p.lerp(p2, k), q.slerp(q2, k), s.set(1, 1, 1)); };
 export class Traffic {
   constructor(scene, V, n) { this.V = V; this.list = []; this.im = {}; const mat = this.mat = vehMaterial({ instanced: true });
-    for (const [k] of KIND) { const cap = k === 'motor' ? Math.ceil(n * .5) + 2 : Math.ceil(n * .4) + 2, v = V[k]; const f = (g, c) => { const gg = g.clone(); gg.setAttribute('iPaint', new T.InstancedBufferAttribute(new Float32Array(c * 3), 3)); gg.setAttribute('iLights', new T.InstancedBufferAttribute(new Float32Array(c * 4), 4)); const m = new T.InstancedMesh(gg, mat, c); m.count = 0; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; scene.add(m); return m; }; this.im[k] = { cap, body: f(v.geo.body, cap), wheel: f(v.geo.wheel, cap * v.wheels.length), helm: v.geo.helm ? f(v.geo.helm, cap) : null }; }
+    for (const [k] of KIND) { const cap = k === 'motor' ? Math.ceil(n * .5) + 2 : Math.ceil(n * .4) + 2, v = V[k]; const f = (g, c) => { const gg = g.clone(); gg.setAttribute('iPaint', new T.InstancedBufferAttribute(new Float32Array(c * 3), 3)); gg.setAttribute('iLights', new T.InstancedBufferAttribute(new Float32Array(c * 4), 4)); const m = new T.InstancedMesh(gg, mat, c); m.count = 0; m.frustumCulled = false; m.receiveShadow = true; SHADE.cast(m); scene.add(m); const s = SHADE.add(new T.InstancedMesh(lite(g, .07), SHADE.mat, 1), scene); s.instanceMatrix = m.instanceMatrix; s.frustumCulled = false; SHADE.sync.push(() => { s.count = m.count; }); return m; }; this.im[k] = { cap, body: f(v.geo.body, cap), wheel: f(v.geo.wheel, cap * v.wheels.length), helm: v.geo.helm ? f(v.geo.helm, cap) : null }; }
     this.resize(n); }
   // ditabrak mobil pemain. (nx,nz) arah dorongan, v kecepatan tabrakan (m/dtk), (px,pz) titik kena
   hit(c, nx, nz, v, px, pz) { const m = { motor: .85, bus: .10, truck: .14, angkot: .45 }[c.k] ?? .55, sp = Math.min(9, v * m), sy = Math.sin(c.yaw), cy = Math.cos(c.yaw), rx = px - c.pos.x, rz = pz - c.pos.z; c.o ??= [0, 0]; c.ov = [nx * sp, nz * sp]; c.oy ??= 0; c.ow = T.MathUtils.clamp((rz * nx - rx * nz) * sp * .22, -2.2, 2.2); c.sp = 0; c.stun = Math.max(c.stun || 0, 1.6 + Math.min(2, v * .15)); if (c.k === 'motor' && !c.fall) { c.fall = 1e-4; c.fs = nx * cy - nz * sy > 0 ? -1 : 1; } }

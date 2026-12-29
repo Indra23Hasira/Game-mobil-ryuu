@@ -3,8 +3,8 @@ import * as T from 'three';
 export const LAYERS = ['asphalt', 'asphalt2', 'grass', 'plaster', 'brick', 'concrete', 'rooftile', 'roofgrey', 'cobble', 'f_glass', 'f_teal', 'f_white', 'f_brick', 'f_stone', 'f_brown', 'f_cream', 'f_mid', 'bark', 'paver', 'tactile', 'w_ruko', 'w_modern', 'w_brick', 'w_house', 'w_door', 's_mart', 's_cafe', 's_roll'];
 export const L = Object.fromEntries(LAYERS.map((n, i) => [n, i]));
 const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), cam = new T.Camera();
-export async function loadArrays(renderer, size, onStep) {
-  const mk = s => { const r = new T.WebGLArrayRenderTarget(s, s, LAYERS.length, { type: T.UnsignedByteType, format: T.RGBAFormat, depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); renderer.initRenderTarget(r); r.texture.generateMipmaps = false; return r; };
+export async function loadArrays(renderer, size, onStep, an = 8) {
+  const mk = s => { const r = new T.WebGLArrayRenderTarget(s, s, LAYERS.length, { type: T.UnsignedByteType, format: T.RGBAFormat, depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, anisotropy: Math.min(an, renderer.capabilities.getMaxAnisotropy()) }); renderer.initRenderTarget(r); r.texture.generateMipmaps = false; return r; };
   const rt = { c: mk(size), n: mk(size), a: mk(Math.min(512, size)) };
   const mat = new T.ShaderMaterial({ uniforms: { t: { value: null } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'uniform sampler2D t;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(t,v).rgb,1.);}', depthTest: false, depthWrite: false });
   quad.material = mat; const tl = new T.TextureLoader(); const jobs = [];
