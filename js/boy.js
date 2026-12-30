@@ -23,7 +23,7 @@ export async function loadBoy(base = 'boy/') {
   };
   const bones = [], B = {};
   m.bones.forEach(([name, p, par]) => { const b = new T.Bone(); b.name = name; const q = par < 0 ? [0, 0, 0] : m.bones[par][1]; b.position.set(p[0] - q[0], p[1] - q[1], p[2] - q[2]); if (par >= 0) bones[par].add(b); bones.push(b); B[name] = b; });
-  const mesh = new T.SkinnedMesh(g, mat); mesh.add(bones[0]); mesh.updateMatrixWorld(true); mesh.bind(new T.Skeleton(bones)); mesh.receiveShadow = true; SHADE.cast(mesh); mesh.frustumCulled = false; const LG = lite(g, .016, true), sm = new T.SkinnedMesh(lite(g, .035), SHADE.mat); mesh.add(sm); sm.updateMatrixWorld(true); sm.bind(mesh.skeleton, mesh.bindMatrix); sm.frustumCulled = false; SHADE.add(sm, mesh);
+  const mesh = new T.SkinnedMesh(g, mat); mesh.add(bones[0]); mesh.updateMatrixWorld(true); mesh.bind(new T.Skeleton(bones)); mesh.receiveShadow = true; SHADE.cast(mesh); mesh.frustumCulled = false; const LG = lite(g, .016, true), sm = new T.SkinnedMesh(lite(g, .035), SHADE.mat); mesh.add(sm); sm.updateMatrixWorld(true); sm.bind(mesh.skeleton, mesh.bindMatrix); sm.frustumCulled = false; sm.userData.me = true; SHADE.add(sm, mesh);
   const root = new T.Group(); root.add(mesh); root.scale.setScalar(1.12);
   const hipY = B.hips.position.y; let ph = 0, amt = 0, run = 0, sit = 0, time = 0;
   const act = { reach: 0 };

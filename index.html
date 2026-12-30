@@ -51,7 +51,13 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #tools button{width:52px;height:52px;border-radius:16px;background:var(--glass);display:grid;place-items:center;border:2px solid rgba(255,248,236,.55)}
 #tools svg{width:28px;height:28px;fill:none;stroke:var(--pa);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #radx{display:none}#rad.off #radx{display:block}
-#say{left:50%;top:78px;transform:translateX(-50%);background:var(--glass);padding:7px 20px 5px;border-radius:20px;font-weight:700;text-align:center;opacity:0;transition:opacity .3s;max-width:78vw}
+#bensin{display:block;width:84px;height:12px;margin:5px auto 0;border-radius:7px;background:rgba(16,27,36,.7);border:2px solid rgba(255,248,236,.85);overflow:hidden}#bensin b{display:block;height:100%;background:#35c46f}#bensin.dikit b{background:#ff4b3a}
+#aksi{left:50%;bottom:24px;transform:translateX(-50%);min-height:76px;padding:10px 34px 7px;border-radius:38px;background:#1f8fe0;font-weight:800;font-size:27px;box-shadow:0 6px 0 #0f5c98;white-space:nowrap;border:3px solid rgba(255,255,255,.85)}#aksi:active{transform:translate(-50%,5px);box-shadow:0 1px 0 #0f5c98}.dua #aksi{bottom:102px}
+#daftar{left:50%;top:14px;transform:translateX(-50%);display:flex;gap:8px;background:var(--pa);border-radius:22px;padding:7px 12px}#daftar span{width:50px;height:50px;font-size:33px;display:grid;place-items:center;border-radius:14px;background:#eadfca;position:relative}#daftar .ok{background:#bfe8c9}#daftar .ok:after{content:"✓";position:absolute;right:-5px;bottom:-7px;width:24px;height:24px;border-radius:50%;background:var(--gr);color:#fff;font:800 17px/24px sans-serif;text-align:center}
+#kasir{right:24px;top:84px;background:#0f2a1c;color:#8dffb4;border:5px solid #23282d;border-radius:16px;padding:12px 18px 9px;font-weight:700;font-size:22px;line-height:1.3;min-width:215px;font-variant-numeric:tabular-nums}#kasir b{font-size:29px;font-weight:800;color:#d9ffe6}#kasir small{float:right;font-size:18px;margin:8px 0 0 12px}#kasir .isi{display:block;height:14px;border-radius:8px;background:#1d4a31;margin:6px 0 4px;overflow:hidden}#kasir .isi b{display:block;height:100%;background:#35e07c}
+#pindah{inset:0;display:grid;place-items:center;font-weight:800;font-size:34px;opacity:0;transition:opacity .2s}
+.teropong:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent min(44vh,44vw),rgba(0,0,0,.92) min(45vh,45vw))}
+#say{left:50%;top:92px;transform:translateX(-50%);background:var(--glass);padding:7px 20px 5px;border-radius:20px;font-weight:700;text-align:center;opacity:0;transition:opacity .3s;max-width:78vw}
 #start{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,5vw,56px);background:linear-gradient(0deg,rgba(12,22,30,.78),rgba(12,22,30,.12) 52%,transparent 75%)}
 #start h1{margin:0;font-weight:800;font-size:clamp(52px,11vw,116px);line-height:.86;text-shadow:0 4px 22px rgba(0,0,0,.35)}
 #start p{margin:10px 0 18px;max-width:34ch;font-size:19px}
@@ -68,8 +74,8 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #keys{font-size:15px;margin:14px 0 0}#keys b{font-weight:800}
 #lisensi{font-size:13px;margin:10px 0 0;color:#5a5648}
 #close{margin-top:14px;width:100%;min-height:52px;border-radius:16px;background:var(--ink);color:var(--pa);font-weight:800;font-size:20px}
-@media(max-height:430px){#act{bottom:12px;min-height:46px;font-size:18px;padding:6px 20px 3px}#L,#R{width:86px;height:86px;bottom:16px}#R{left:116px}#gas{height:122px;width:86px}#rem{right:116px;width:92px;height:92px}#horn{bottom:150px;width:56px;height:56px}#map{width:98px;height:98px}#start h1{font-size:64px}#start p{margin:4px 0 10px;font-size:16px}#go{min-height:56px;font-size:25px}#wheel{width:146px;height:146px}#stick{width:134px;height:134px}#stick b{left:35px;top:35px}}
-@media(max-width:560px),(max-width:760px) and (min-height:431px){#act{bottom:186px}#L,#R{width:82px;height:88px}#L{left:12px}#R{left:102px}#gas{right:12px;width:78px}#rem{right:98px;width:78px}#horn{right:12px}#speed{top:76px;font-size:34px}#map{width:100px;height:100px}#say{top:140px}#tools button{width:48px;height:48px}#wheel{width:150px;height:150px;left:10px}}
+@media(max-height:430px){#aksi{bottom:12px;min-height:56px;font-size:21px;padding:7px 24px 4px}.dua #aksi{bottom:70px}#daftar span{width:42px;height:42px;font-size:27px}#kasir{top:132px;font-size:18px;padding:8px 14px 5px}#kasir b{font-size:23px}#act{bottom:12px;min-height:46px;font-size:18px;padding:6px 20px 3px}#L,#R{width:86px;height:86px;bottom:16px}#R{left:116px}#gas{height:122px;width:86px}#rem{right:116px;width:92px;height:92px}#horn{bottom:150px;width:56px;height:56px}#map{width:98px;height:98px}#start h1{font-size:64px}#start p{margin:4px 0 10px;font-size:16px}#go{min-height:56px;font-size:25px}#wheel{width:146px;height:146px}#stick{width:134px;height:134px}#stick b{left:35px;top:35px}}
+@media(max-width:560px),(max-width:760px) and (min-height:431px){#act{bottom:186px}#L,#R{width:82px;height:88px}#L{left:12px}#R{left:102px}#gas{right:12px;width:78px}#rem{right:98px;width:78px}#horn{right:12px}#speed{top:76px;font-size:34px}#map{width:100px;height:100px}#say{top:158px}#kasir{top:200px;right:12px;font-size:18px}#aksi{bottom:186px;min-height:62px;font-size:22px;padding:8px 24px 5px}.dua #aksi{bottom:254px}#daftar{top:auto;bottom:270px}#tools button{width:48px;height:48px}#wheel{width:150px;height:150px;left:10px}}
 @media(min-width:561px) and (max-width:760px) and (min-height:431px){#act{bottom:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #start{padding-left:max(clamp(18px,5vw,56px),env(safe-area-inset-left));padding-bottom:max(clamp(18px,5vw,56px),env(safe-area-inset-bottom))}
@@ -83,7 +89,10 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 <div id="hud" class="hide">
   <div id="look"></div>
   <canvas id="map" width="248" height="248"></canvas>
-  <div id="speed" class="drive">0<small>km/jam</small></div>
+  <div id="speed" class="drive">0<small>km/jam</small><i id="bensin" aria-label="Bensin"><b></b></i></div>
+  <div id="daftar" class="hide"></div>
+  <div id="kasir" class="hide" role="status"></div>
+  <div id="pindah"></div>
   <div id="say" role="status"></div>
   <div id="tools">
     <button id="cam" aria-label="Ganti kamera"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
@@ -100,6 +109,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
   <button id="horn" class="pad drive" aria-label="Klakson"><svg viewBox="0 0 24 24"><path d="M3 9.5h4L18 4v16L7 14.5H3zM20 9c1.6 1.6 1.6 4.4 0 6z"/></svg></button>
   <div id="stick" class="walk"><b></b></div>
   <button id="lari" class="pad walk">LARI</button>
+  <button id="aksi" class="hide"></button>
   <button id="act">Masuk Mobil</button>
 </div>
 <div id="start">
@@ -117,7 +127,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
   <p id="info" style="margin:6px 0 0;font-size:13px;opacity:.75"></p>
   <h3>Volume musik</h3><div class="seg" data-k="vol"><button data-v="0.22">Pelan</button><button data-v="0.5">Sedang</button><button data-v="0.85">Keras</button></div>
   <h3>Lalu lintas</h3><div class="seg" data-k="dense"><button data-v="0.5">Sepi</button><button data-v="1">Biasa</button><button data-v="1.5">Ramai</button></div>
-  <p id="keys">Di komputer: <b>W A S D</b> atau <b>panah</b> untuk jalan, <b>E</b> masuk atau keluar mobil, <b>Shift</b> lari, <b>H</b> klakson, <b>C</b> kamera, <b>M</b> ganti musik.</p>
+  <p id="keys">Di komputer: <b>W A S D</b> atau <b>panah</b> untuk jalan, <b>E</b> tombol kegiatan, <b>F</b> masuk atau keluar mobil, <b>Shift</b> lari, <b>H</b> klakson, <b>C</b> kamera, <b>M</b> ganti musik.</p>
   <p id="lisensi">Bahan: tekstur dan langit ambientCG dan Poly Haven (CC0), orang dari Microsoft Rocketbox (MIT), mobil lalu lintas Zuujis (CC0), mobil sport “Car Concept” oleh Eric Chadwick dan Unity Fan, diubah (CC BY 4.0), pohon EZ-Tree (MIT), huruf Baloo 2 (OFL), three.js (MIT).</p>
   <button id="close">Lanjut main</button>
 </div></div>

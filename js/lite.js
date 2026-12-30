@@ -20,4 +20,5 @@ export const SHADE = { on: false, list: [], full: [], mat: new T.MeshBasicMateri
   cast(m) { m.castShadow = !this.on; this.full.push(m); return m; },
   add(m, parent) { m.castShadow = true; m.receiveShadow = false; m.visible = false; this.list.push(m); parent.add(m); return m; },
   mode(on) { this.on = on; for (const m of this.full) m.castShadow = !on; },
-  show(v) { if (!this.on) return; if (v) for (const f of this.sync) f(); for (const m of this.list) m.visible = v && !m.userData.off; } };
+  room: false,
+  show(v) { if (!this.on) return; if (v) for (const f of this.sync) f(); for (const m of this.list) m.visible = v && !m.userData.off && (!this.room || m.userData.me); } };
