@@ -14,8 +14,9 @@ export async function loadBoy(base = 'boy/') {
   g.setAttribute('skinWeight', new T.BufferAttribute(take(Uint8Array, 4), 4, true));
   g.setIndex(new T.BufferAttribute(new Uint16Array(buf, o, m.i), 1));
   const mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
-  mat.onBeforeCompile = s => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 col;varying vec4 vCol;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCol=col;');
+  const uH = { value: new T.Vector4(0, 0, 0, 0) }; // saat memakai helm, rambut dirapikan supaya muat di dalamnya
+  mat.onBeforeCompile = s => { s.uniforms.uH = uH;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 col;varying vec4 vCol;uniform vec4 uH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCol=col;if(uH.w>0.){vec3 h=transformed-uH.xyz;float l=length(h);if(h.y>-.12&&l>uH.w)transformed=uH.xyz+h*(uH.w/l);}');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vCol;')
       .replace('#include <color_fragment>', 'diffuseColor.rgb=vCol.rgb*vCol.rgb;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=vCol.a;')
       // cahaya tembus kulit tipis (telinga, jari) dan kilau kain di tepi
@@ -44,5 +45,6 @@ export async function loadBoy(base = 'boy/') {
     }
   }
   animate(0, 0);
-  return { root, mesh, full: g, B, animate, act, detail(full) { const w = full ? g : this.lod || LG; if (mesh.geometry !== w) mesh.geometry = w; }, update() { mesh.skeleton.update(); } };
+  { let y = .2, z = -.01, o = B.head; while (o?.isBone) { y += o.position.y; z += o.position.z; o = o.parent; } uH.value.set(0, y - (B.hips.position.y - hipY), z, 0); }
+  return { root, mesh, helm(v) { uH.value.w = v ? .212 : 0; }, full: g, B, animate, act, detail(full) { const w = full ? g : this.lod || LG; if (mesh.geometry !== w) mesh.geometry = w; }, update() { mesh.skeleton.update(); } };
 }
