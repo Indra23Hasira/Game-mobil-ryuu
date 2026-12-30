@@ -47,7 +47,14 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #wheel svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 #speed{left:50%;top:12px;transform:translateX(-50%);text-align:center;font-weight:800;font-size:40px;line-height:.9;text-shadow:0 2px 8px rgba(0,0,0,.55);font-variant-numeric:tabular-nums}
 #speed small{display:block;font-size:15px;font-weight:700}
-#map{left:14px;top:14px;width:124px;height:124px;border-radius:50%;border:4px solid var(--pa);background:#54616b}
+#map{pointer-events:auto;cursor:pointer;left:14px;top:14px;width:124px;height:124px;border-radius:50%;border:4px solid var(--pa);background:#54616b}
+#lup{left:104px;top:104px;width:38px;height:38px;border-radius:50%;background:var(--or);border:3px solid var(--pa);display:grid;place-items:center}#lup svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+#hud .arah{left:14px;top:192px;display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 16px 4px 6px;border-radius:28px;background:#6d28d9;border:3px solid var(--pa);font-weight:800;font-size:21px;white-space:nowrap}#arahp{width:38px;height:38px;border-radius:50%;background:#ffd21f;display:grid;place-items:center}#arahp svg{width:26px;height:26px;fill:#14212b}
+#peta{position:absolute;inset:0;color:var(--ink);background:#fff}#petac{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#peta>div,#peta>button{position:absolute}#peta button{pointer-events:auto}
+#petaj{left:14px;top:12px;display:flex;gap:10px;align-items:center;max-width:calc(100% - 210px)}#petat{background:var(--pa);border-radius:24px;padding:10px 20px 7px;font-weight:800;font-size:21px;line-height:1.15;box-shadow:0 3px 12px rgba(20,33,43,.3)}#petah{flex:none;min-height:46px;padding:6px 16px 3px;border-radius:23px;background:var(--red);color:#fff;font-weight:800;font-size:17px;box-shadow:0 3px 12px rgba(20,33,43,.3)}
+#petax{right:14px;top:12px;min-width:112px;min-height:58px;padding:8px 24px 5px;border-radius:30px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.35)}#petax.siap{background:var(--gr);box-shadow:0 5px 0 #0f6536}
+#petaz{right:14px;top:86px;display:grid;gap:10px}#petaz button{width:58px;height:58px;border-radius:18px;background:var(--pa);display:grid;place-items:center;box-shadow:0 3px 10px rgba(20,33,43,.35)}#petaz svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#petab{left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;touch-action:pan-x;padding:10px 12px 12px;background:rgba(255,248,236,.94);scrollbar-width:none}#petab:before,#petab:after{content:"";margin:auto}#petab button{flex:0 0 auto;min-width:92px;padding:6px 10px 4px;border-radius:18px;background:#eadfca;font-weight:700;font-size:15px;line-height:1.1;border:3px solid transparent}#petab i{display:block;font-style:normal;font-size:33px;line-height:1.2}#petab .sel{background:#e2d2ff;border-color:#8a3ffc}
 #tools{right:14px;top:14px;display:flex;gap:10px}
 #tools button{width:52px;height:52px;border-radius:16px;background:var(--glass);display:grid;place-items:center;border:2px solid rgba(255,248,236,.55)}
 #tools svg{width:28px;height:28px;fill:none;stroke:var(--pa);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -76,8 +83,8 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #keys{font-size:15px;margin:14px 0 0}#keys b{font-weight:800}
 #lisensi{font-size:13px;margin:10px 0 0;color:#5a5648}
 #close{margin-top:14px;width:100%;min-height:52px;border-radius:16px;background:var(--ink);color:var(--pa);font-weight:800;font-size:20px}
-@media(max-height:430px){#aksi{bottom:12px;min-height:56px;font-size:21px;padding:7px 24px 4px}.dua #aksi{bottom:70px}#daftar span{width:42px;height:42px;font-size:27px}#kasir{top:132px;font-size:18px;padding:8px 14px 5px}#kasir b{font-size:23px}#act{bottom:12px;min-height:46px;font-size:18px;padding:6px 20px 3px}#L,#R{width:86px;height:86px;bottom:16px}#R{left:116px}#gas{height:122px;width:86px}#rem{right:116px;width:92px;height:92px}#horn{bottom:150px;width:56px;height:56px}#map{width:98px;height:98px}#start h1{font-size:64px}#start p{margin:4px 0 10px;font-size:16px}#go{min-height:56px;font-size:25px}#wheel{width:146px;height:146px}#stick{width:134px;height:134px}#stick b{left:35px;top:35px}}
-@media(max-width:560px),(max-width:760px) and (min-height:431px){#act{bottom:186px}#L,#R{width:82px;height:88px}#L{left:12px}#R{left:102px}#gas{right:12px;width:78px}#rem{right:98px;width:78px}#horn{right:12px}#speed{top:76px;font-size:34px}#map{width:100px;height:100px}#say{top:158px}#kasir{top:200px;right:12px;font-size:18px}#aksi{bottom:186px;min-height:62px;font-size:22px;padding:8px 24px 5px}.dua #aksi{bottom:254px}#daftar{top:auto;bottom:270px}#tools button{width:48px;height:48px}#wheel{width:150px;height:150px;left:10px}}
+@media(max-height:430px){#lup{left:78px;top:78px;width:34px;height:34px}#bintang{top:118px}#hud .arah{top:158px;min-height:44px;font-size:18px}#arahp{width:32px;height:32px}#petaz{top:76px;gap:7px}#petaz button{width:48px;height:48px}#petab{padding:6px 10px}#petab button{min-width:76px;font-size:13px;padding:3px 7px 2px;border-radius:14px}#petab i{font-size:25px}#petax{min-height:50px;font-size:19px}#petat{font-size:18px;padding:8px 16px 5px}#aksi{bottom:12px;min-height:56px;font-size:21px;padding:7px 24px 4px}.dua #aksi{bottom:70px}#daftar span{width:42px;height:42px;font-size:27px}#kasir{top:132px;font-size:18px;padding:8px 14px 5px}#kasir b{font-size:23px}#act{bottom:12px;min-height:46px;font-size:18px;padding:6px 20px 3px}#L,#R{width:86px;height:86px;bottom:16px}#R{left:116px}#gas{height:122px;width:86px}#rem{right:116px;width:92px;height:92px}#horn{bottom:150px;width:56px;height:56px}#map{width:98px;height:98px}#start h1{font-size:64px}#start p{margin:4px 0 10px;font-size:16px}#go{min-height:56px;font-size:25px}#wheel{width:146px;height:146px}#stick{width:134px;height:134px}#stick b{left:35px;top:35px}}
+@media(max-width:560px),(max-width:760px) and (min-height:431px){#lup{left:80px;top:80px;width:34px;height:34px}#bintang{top:122px}#hud .arah{top:166px;min-height:46px;font-size:18px}#petaj{max-width:calc(100% - 28px);top:80px;flex-wrap:wrap}#petat{font-size:18px}#petaz{top:auto;bottom:130px}#act{bottom:186px}#L,#R{width:82px;height:88px}#L{left:12px}#R{left:102px}#gas{right:12px;width:78px}#rem{right:98px;width:78px}#horn{right:12px}#speed{top:76px;font-size:34px}#map{width:100px;height:100px}#say{top:158px}#kasir{top:200px;right:12px;font-size:18px}#aksi{bottom:186px;min-height:62px;font-size:22px;padding:8px 24px 5px}.dua #aksi{bottom:254px}#daftar{top:auto;bottom:270px}#tools button{width:48px;height:48px}#wheel{width:150px;height:150px;left:10px}}
 @media(min-width:561px) and (max-width:760px) and (min-height:431px){#act{bottom:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #start{padding-left:max(clamp(18px,5vw,56px),env(safe-area-inset-left));padding-bottom:max(clamp(18px,5vw,56px),env(safe-area-inset-bottom))}
@@ -90,7 +97,9 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 <canvas id="c" aria-label="Kota 3D"></canvas>
 <div id="hud" class="hide">
   <div id="look"></div>
-  <canvas id="map" width="248" height="248"></canvas>
+  <canvas id="map" width="248" height="248" role="button" aria-label="Buka peta besar"></canvas>
+  <div id="lup" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></div>
+  <button id="arah" class="arah hide" aria-label="Petunjuk arah, buka peta"><span id="arahp"><svg viewBox="0 0 24 24"><path d="M12 2 4 21l8-4 8 4z"/></svg></span><span id="arahj"></span></button>
   <div id="speed" class="drive">0<small>km/jam</small><i id="bensin" aria-label="Bensin"><b></b></i></div>
   <div id="daftar" class="hide"></div>
   <div id="kasir" class="hide" role="status"></div>
@@ -117,6 +126,13 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
   <button id="aksi" class="hide"></button>
   <button id="act">Masuk Mobil</button>
 </div>
+<div id="peta" class="hide" role="dialog" aria-label="Peta kota">
+  <canvas id="petac"></canvas>
+  <div id="petaj"><div id="petat" role="status"></div><button id="petah" class="hide">Hapus tanda</button></div>
+  <button id="petax">Tutup</button>
+  <div id="petaz"><button id="petap" aria-label="Perbesar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="petam" aria-label="Perkecil"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="petas" aria-label="Lihat posisiku"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+  <div id="petab"></div>
+</div>
 <div id="start">
   <h1>Keliling<br>Kota</h1>
   <p>Pilih mobilmu, lalu jalan-jalan ke mana saja. Hati-hati di lampu merah ya!</p>
@@ -132,7 +148,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
   <p id="info" style="margin:6px 0 0;font-size:13px;opacity:.75"></p>
   <h3>Volume musik</h3><div class="seg" data-k="vol"><button data-v="0.22">Pelan</button><button data-v="0.5">Sedang</button><button data-v="0.85">Keras</button></div>
   <h3>Lalu lintas</h3><div class="seg" data-k="dense"><button data-v="0.5">Sepi</button><button data-v="1">Biasa</button><button data-v="1.5">Ramai</button></div>
-  <p id="keys">Di komputer: <b>W A S D</b> atau <b>panah</b> untuk jalan, <b>E</b> tombol kegiatan, <b>F</b> masuk atau keluar mobil, <b>Shift</b> lari, <b>H</b> klakson, <b>C</b> kamera, <b>M</b> ganti musik.</p>
+  <p id="keys">Di komputer: <b>W A S D</b> atau <b>panah</b> untuk jalan, <b>E</b> tombol kegiatan, <b>F</b> masuk atau keluar mobil, <b>Shift</b> lari, <b>H</b> klakson, <b>C</b> kamera, <b>M</b> ganti musik, <b>P</b> peta.</p>
   <p id="lisensi">Bahan: tekstur dan langit ambientCG dan Poly Haven (CC0), orang dari Microsoft Rocketbox (MIT), mobil lalu lintas Zuujis (CC0), mobil sport “Car Concept” oleh Eric Chadwick dan Unity Fan, diubah (CC BY 4.0), pohon EZ-Tree (MIT), huruf Baloo 2 (OFL), three.js (MIT).</p>
   <button id="close">Lanjut main</button>
 </div></div>
