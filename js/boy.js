@@ -46,5 +46,10 @@ export async function loadBoy(base = 'boy/') {
   }
   animate(0, 0);
   { let y = .2, z = -.01, o = B.head; while (o?.isBone) { y += o.position.y; z += o.position.z; o = o.parent; } uH.value.set(0, y - (B.hips.position.y - hipY), z, 0); }
-  return { root, mesh, helm(v) { uH.value.w = v ? .212 : 0; }, full: g, B, animate, act, detail(full) { const w = full ? g : this.lod || LG; if (mesh.geometry !== w) mesh.geometry = w; }, update() { mesh.skeleton.update(); } };
+  // berenang: gaya bebas saat bergerak, mengapung tegak saat diam. k 0..1 = seberapa tengkurap
+  let rn = 0;
+  function renang(dt, sp, k) { rn += dt * (1.6 + sp * 1.5); const t = Math.sin(time * 2.6); B.hips.rotation.set(0, Math.sin(rn) * .16 * k, 0); B.spine.rotation.set(-.08 * k, Math.sin(rn) * .2 * k, 0); B.head.rotation.set(-.85 * k + .04 * t, Math.sin(rn) * .22 * k, 0);
+    for (const [s, q] of [['L', 1], ['R', -1]]) { const a = rn + (q > 0 ? 0 : Math.PI), up = Math.sin(a), kk = Math.sin(rn * 3.2 + (q > 0 ? 0 : Math.PI)); B['arm' + s].rotation.set((-1 + .35 * Math.sin(time * 3 + q)) * (1 - k) + (a % 6.2832) * k, 0, q * ((1 - k) * (.75 + .3 * t) + k * .18)); B['fore' + s].rotation.set(-.35 * (1 - k) - .5 * k * Math.max(0, -up), 0, 0); B['thigh' + s].rotation.set(kk * .32 * k + (1 - k) * (-.35 + .4 * Math.sin(time * 3.4 + q * 1.57)), 0, q * .06); B['shin' + s].rotation.set((.25 + .22 * kk) * k + (1 - k) * (.6 + .35 * Math.sin(time * 3.4 + q * 1.57 + 1)), 0, 0); B['foot' + s].rotation.set(.7 * k, 0, 0); }
+    return rn; }
+  return { root, mesh, renang, helm(v) { uH.value.w = v ? .212 : 0; }, full: g, B, animate, act, detail(full) { const w = full ? g : this.lod || LG; if (mesh.geometry !== w) mesh.geometry = w; }, update() { mesh.skeleton.update(); } };
 }

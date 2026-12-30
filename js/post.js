@@ -19,7 +19,7 @@ if(uSSR>.5&&ds<70.){vec4 w=uIV*vec4(p,1.);vec3 wn=mat3(uIV)*n;if(abs(w.y)<.06&&w
  for(int i=0;i<SRN;i++){q+=Rr*st;st*=SRG;vec4 s=uPr*vec4(q,1.);vec2 u=s.xy/s.w*.5+.5;if(s.w<=0.||u.x<0.||u.x>1.||u.y<0.||u.y>1.)break;float sz=vp(u).z;float df=sz-q.z;if(df>0.&&df<st*1.4+th){hit=u;break;}}
  if(hit.x>=0.){float e=smoothstep(0.,.10,hit.x)*smoothstep(1.,.90,hit.x)*smoothstep(1.,.88,hit.y);col=min(texture2D(tC,hit).rgb,vec3(6.))*fr*k*e*smoothstep(70.,45.,ds)*mix(.6,1.,wet);}}}
 gl_FragColor=vec4(sqrt(col),ao);}`);
-    this.blur = sh({ t: null, tD: null, uIP: null, uIV: null, uPr: null, uVi: null, uPx: new T.Vector2() }, REC + `uniform sampler2D t;uniform vec2 uDir;void main(){float z=vp(v).z;vec4 s=vec4(0.);float w=0.;for(int x=-1;x<=2;x++)for(int y=-1;y<=2;y++){
+    this.blur = sh({ t: null, tD: null, uIP: null, uIV: null, uPr: null, uVi: null, uPx: new T.Vector2() }, REC + `uniform sampler2D t;uniform vec2 uDir;void main(){float z=vp(v).z;vec4 s=texture2D(t,v)*.004;float w=.004;for(int x=-1;x<=2;x++)for(int y=-1;y<=2;y++){
 #if HEMAT
 if(((x+y)&1)==0)continue;
 #endif
